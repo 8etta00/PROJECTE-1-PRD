@@ -27,7 +27,7 @@ typedef struct
     int stats[NUM_S];           /* Estadístiques de la cua:
                                  *     stats[0]: Suma paquets IN
                                  *     stats[1]: Suma paquets OUT
-                                 *     stats[2]:    Suma paquets LOST
+                                 *     stats[2]: Suma paquets LOST
                                  *     stats[3]: Suma bytes IN
                                  *     stats[4]: Suma bytes OUT
                                  *     stats[5]: Suma bytes LOST     */

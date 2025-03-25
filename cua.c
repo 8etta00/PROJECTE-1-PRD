@@ -43,5 +43,24 @@ int afegeix_paquet_cua(t_cua *cua, t_paquet p){
     }
     
     cua->paquets[cua->npaquets] = p;
-    mi mama me la mamas s s s s ss ss
+    cua->npaquets++;
+    cua->stats[0]++;
+    cua->stats[3] += p.nbytes;
+    
+}
+
+void mostra_estadistiques(t_cua *cua){
+    
+    printf("Cua de paquets: ");
+    printf("%d (pes = %d)\n", cua->id, cua->pes_wrr);
+    printf("IN: %d (%d bytes) OUT: %d (%d bytes) LOST: %d (%d bytes)",cua->stats[0], cua->stats[3], cua->stats[1], cua->stats[4], cua->stats[2], cua->stats[5]);
+}
+
+void mostra_paquets_emmegatzemats(t_cua *cua){
+    
+    int i;
+    for (i = 1; i <= cua->npaquets; i++){
+        
+        printf("[Flux: %d - Paquet: %d => ", cua->id, i, cua->paquets[i].nbytes);
+    }
 }
