@@ -20,6 +20,8 @@ t_paquet nou_paquet(int id_f, int id_p, int nb_min, int nb_max){
     nou_paquet.id_p = id_p;
 
     nou_paquet.nbytes = valor_random(nb_min, nb_max);
+
+    return nou_paquet;
     
 }
 
@@ -46,7 +48,7 @@ int afegeix_paquet_cua(t_cua *cua, t_paquet p){
     cua->npaquets++;
     cua->stats[0]++;
     cua->stats[3] += p.nbytes;
-    
+    return 0;
 }
 
 void mostra_estadistiques(t_cua *cua){
@@ -61,6 +63,6 @@ void mostra_paquets_emmegatzemats(t_cua *cua){
     int i;
     for (i = 1; i <= cua->npaquets; i++){
         
-        printf("[Flux: %d - Paquet: %d => %d", cua->id, i, cua->paquets[i].nbytes);
+        printf("\n[Flux: %d - Paquet: %d => %d]", cua->id, i, cua->paquets[i].nbytes);
     }
 }
