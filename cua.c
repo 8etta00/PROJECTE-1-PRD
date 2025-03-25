@@ -61,6 +61,6 @@ void mostra_paquets_emmegatzemats(t_cua *cua){
     int i;
     for (i = 1; i <= cua->npaquets; i++){
         
-        printf("[Flux: %d - Paquet: %d => ", cua->id, i, cua->paquets[i].nbytes);
+        printf("[Flux: %d - Paquet: %d => %d", cua->id, i, cua->paquets[i].nbytes);
     }
 }
