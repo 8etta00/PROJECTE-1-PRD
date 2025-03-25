@@ -43,5 +43,5 @@ int afegeix_paquet_cua(t_cua *cua, t_paquet p){
     }
     
     cua->paquets[cua->npaquets] = p;
-    mi mama me la mama
+    mi mama me la mamas s s s s ss ss
 }
