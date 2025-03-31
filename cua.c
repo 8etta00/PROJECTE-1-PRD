@@ -71,6 +71,7 @@ int afegeix_paquet_cua(t_cua *cua, t_paquet p){
 }
 
 int extreu_paquet_cua(t_cua *cua, t_paquet *p){
+    int i;
     
     if (cua->npaquets == 0)
     {
@@ -81,6 +82,11 @@ int extreu_paquet_cua(t_cua *cua, t_paquet *p){
         *p = cua->paquets[0];
         cua->stats[1]+=1;
         cua->stats[4]+=p->nbytes;
+        cua->npaquets++;
+        for(i=1; i < cua->npaquets; i++)
+        {
+            cua->paquets[i-1]=cua->paquets[i];
+        }
         return 0;
     }
 }
