@@ -101,4 +101,3 @@ void mostra_paquets_emmegatzemats(t_cua *cua){
     }
 }
 
-hdshdshdhd
