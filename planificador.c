@@ -6,22 +6,11 @@ t_pla nou_planificador(int tipus, t_cua *cues, int ncues){
     
     t_pla nou_pla;
     
-    if(tipus == 1){
-        
-        nou_pla.tipus = 1;
-    }
-    
-    else if (tipus == 2){
-        
-        nou_pla.tipus = 2;
-    }
-    
-    else if (tipus == 3){
-        
-        nou_pla.tipus = 3;
-    }
-    
+    nou_pla.tipus = tipus;
     nou_pla.seguent = -1;
+    
+    nou_pla.cues = cues;
+    nou_pla.ncues = ncues;
     
     return nou_pla;
 }
