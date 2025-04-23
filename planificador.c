@@ -17,24 +17,45 @@ t_pla nou_planificador(int tipus, t_cua *cues, int ncues){
 
 int extreu_seguent_paquet(t_pla *pla, t_paquet *p){
     
-    /*miles*/
+    if (pla->tipus == SP) actualitza_index_seguent_sp(pla);
+    else if (pla->tipus == RR) actualitza_index_seguent_rr(pla);
+    else if (pla->tipus == WRR) actualitza_index_seguent_wrr(pla);
+    
+    
 }
 
 void actualitza_index_seguent_sp(t_pla *pla){
     
-   int i, aux;
+    int i, aux;
    
-   aux = pla->seguent;
-   pla->seguent = 0;
+    aux = pla->seguent;
+    pla->seguent = 0;
    
-   for (i = 0; i < pla->ncues && pla->cues[i].npaquets == 0; i++){
-        
-       pla->seguent++;
-
+    for (i = 0; i < pla->ncues; i++){
+        if (pla->cues[i].npaquets == 0){
+            pla->seguent = i;
+            return;
+        }
     }
-   
-    if (i == 3) {
+}
 
-        pla->seguent = aux;
+void actualitza_index_seguent_rr(t_pla *pla){
+    
+    int in, i, ind;
+    
+    ind = (pla->seguent + 1) % pla->ncues;
+    
+    for (i == 0; i < pla->ncues; i++){
+        if (pla->cues[index].npaquets > 0){
+            
+            pla->seguent = index;
+            return;
+        }
+        index = (index + 1) % pla->ncues;
     }
-} 
+}
+
+void actualitza_index_seguent_wrr(t_pla *pla){
+    
+    
+}
