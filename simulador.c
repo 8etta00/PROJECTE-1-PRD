@@ -39,7 +39,7 @@ void serveix_cues(t_sim *sim, int maxp)
     int resultat;
     int continuar = 1;
     
-    while (i < maxp && continuar)
+    while(i < maxp && continuar)
     {
         resultat = extreu_seguent_paquet(&(sim->planificador), &paquet);
         if (resultat == -1)
@@ -53,8 +53,13 @@ void serveix_cues(t_sim *sim, int maxp)
     }
 }
 
-void mostra_resultats(t_sim *sim) {
+void mostra_resultats(t_sim *sim)
+{
     int i;
+    
+    printf("**************************\n");
+    printf("RESULTATS DE LA SIMULACIO\n");
+    printf("**************************\n");
 
     for (i = 0; i < NUM_C; i++)
     {
