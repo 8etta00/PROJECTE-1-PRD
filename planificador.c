@@ -78,7 +78,7 @@ void actualitza_index_seguent_wrr(t_pla *pla){
     
     if (pla->seguent >= 0){
         
-        if ((pla->cues[pla->seguent].prcwrr > 0 )&&( pla->cues[pla->seguent].npaquets != 0)){
+        if ((pla->cues[pla->seguent].prc_wrr > 0 )&&( pla->cues[pla->seguent].npaquets != 0)){
             
             pla->cues[pla->seguent].prc_wrr -= 1;
             return;
