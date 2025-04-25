@@ -37,3 +37,65 @@ void test_cua()
     mostra_estadistiques(&cua_0);
     mostra_paquets_emmagatzemats(&cua_0);
 }
+
+void test_planificador_sp(){
+    
+    t_cua cues[3], cua;
+    t_paquet paquet;
+    t_pla pla;
+    int i, j, res;
+    
+    printf("\n=== Test Planificador SP ===\n");
+    
+    cues[0] = nova_cua_paquets(0,1);
+    cues[1] = nova_cua_paquets(1,1);
+    cues[2] = nova_cua_paquets(2,1);
+    
+    pla = nou_planificador(SP, cues, 3);
+    
+    for (i = 0; i < pla.ncues; i++){
+        for (j = 0; j < 5; j++){
+            
+            paquet = nou_paquet(i,j,100,100);
+            res = afegeix_paquet_cua(&pla.cues[i], paquet);
+            
+            if ((res = -1) || (res == -2)){
+                
+                printf("No s'ha pogut afegir el paquet i aquest s'ha perdut");
+                
+                if (res == -2){
+                    
+                    printf("L'identificador del flux de dades no coincidia amb la cua\n");
+                }
+                
+                else{
+                    
+                    printf("La cua estava plena\n");
+                }
+            }
+            else{
+                
+                printf("El paquet %d s'ha afegit correctament a la cua %d\n", paquet.id_p, paquet.id_f);
+            }
+        }
+    }
+    
+    printf("\n=== Extraient paquets ===\n");
+    
+    for (j = 0; j < 7; j++){
+        
+        res = extreu_seguent_paquet(&pla,&paquet);
+        
+        if (res == -1){
+            
+            printf("La cua esta buida i no s'ha extret cap paquet\n");
+        } 
+        
+        else{
+            
+            printf("El paquet %d s'ha extret cprrectament a la cua %d\n", paquet.id_p, paquet.id_f);
+                    
+        }
+    }
+    
+}
