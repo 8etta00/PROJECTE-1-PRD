@@ -85,10 +85,10 @@ int extreu_paquet_cua(t_cua *cua, t_paquet *p){
         *p = cua->paquets[0];
         cua->stats[1]+=1;
         cua->stats[4]+=p->nbytes;
-        cua->npaquets++;
-        for(i=1; i < cua->npaquets; i++)
+        cua->npaquets--;
+        for(i=0; i < cua->npaquets; i++)
         {
-            cua->paquets[i-1]=cua->paquets[i];
+            cua->paquets[i]=cua->paquets[i+1];
         }
         return 0;
     }
@@ -104,8 +104,8 @@ void mostra_estadistiques(t_cua *cua){
 void mostra_paquets_emmegatzemats(t_cua *cua){
     
     int i;
-    for (i = 1; i <= cua->npaquets; i++){
+    for (i = 0; i < cua->npaquets; i++){
         
-        printf("\n[Flux: %d - Paquet: %d => %d]", cua->id, i, cua->paquets[i].nbytes);
+        printf("\n[Flux: %d - Paquet: %d => %d]", cua->id, i+1, cua->paquets[i].nbytes);
     }
 }
