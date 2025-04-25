@@ -1,8 +1,8 @@
+#include <stdlib.h>
 #include <stdio.h>
-#include "simulador.h"
 #include "cua.h"
 #include "planificador.h"
-#include <stdlib.h>
+#include "simulador.h"
 
 void test_paquet()
 {
@@ -24,12 +24,12 @@ void test_cua()
     
     t_cua cua_0 = nova_cua_paquets(1, 1);
     
-    printf("paquet 1: %d", afegeix_paquet_cua(&cua_0, nou_paquet1));
-    printf("paquet 2: %d", afegeix_paquet_cua(&cua_0, nou_paquet2));
-    printf("paquet 3: %d", afegeix_paquet_cua(&cua_0, nou_paquet3));
+    printf("paquet 1: %d\n", afegeix_paquet_cua(&cua_0, nou_paquet1));
+    printf("paquet 2: %d\n", afegeix_paquet_cua(&cua_0, nou_paquet2));
+    printf("paquet 3: %d\n", afegeix_paquet_cua(&cua_0, nou_paquet3));
     
     mostra_estadistiques(&cua_0);
-    mostra_paquets_emmegatzemats(&cua_0);
+    mostra_paquets_emmagatzemats(&cua_0);
     
     extreu_paquet_cua(&cua_0, &paquet_extret);
     mostra_paquet(paquet_extret);
@@ -51,7 +51,7 @@ void test_planificador_sp(){
     t_pla pla;
     int i, j, res;
     
-    printf("\n=== Test Planificador SP ===\n");
+    printf("\n=== TEST PLANIFICADOR SP ===\n");
     
     cues[0] = nova_cua_paquets(0,1);
     cues[1] = nova_cua_paquets(1,1);
@@ -64,44 +64,79 @@ void test_planificador_sp(){
             
             paquet = nou_paquet(i,j,100,100);
             res = afegeix_paquet_cua(&pla.cues[i], paquet);
-            
-            if ((res = -1) || (res == -2)){
-                
-                printf("No s'ha pogut afegir el paquet i aquest s'ha perdut");
-                
-                if (res == -2){
-                    
-                    printf("L'identificador del flux de dades no coincidia amb la cua\n");
-                }
-                
-                else{
-                    
-                    printf("La cua estava plena\n");
-                }
-            }
-            else{
-                
-                printf("El paquet %d s'ha afegit correctament a la cua %d\n", paquet.id_p, paquet.id_f);
-            }
         }
     }
-    
-    printf("\n=== Extraient paquets ===\n");
     
     for (j = 0; j < 7; j++){
         
-        res = extreu_seguent_paquet(&pla,&paquet);
-        
-        if (res == -1){
+        if (extreu_seguent_paquet(&pla, &paquet) == 0){
             
-            printf("La cua esta buida i no s'ha extret cap paquet\n");
-        } 
+            printf("Extret: ");
+            mostra_paquet(paquet);
+        }
+    }  
+}
+
+void test_planificador_rr(){
+    
+    t_cua cues[3];
+    t_pla pla;
+    t_paquet paquet;
+    int i, j, resu;
+    
+    printf("\n=== TEST PLANIFICADOR RR ===\n");
+    
+    pla = nou_planificador(RR, cues, 3);
+    
+    for (i = 0; i < pla.ncues; i++){
         
-        else{
+        for (j = 0; j < 5; j++){
             
-            printf("El paquet %d s'ha extret cprrectament a la cua %d\n", paquet.id_p, paquet.id_f);
-                    
+          paquet = nou_paquet(i,j,100,100);
+          resu = afegeix_paquet_cua(&pla.cues[i], paquet);
         }
     }
     
+    for (j = 0; j < 7; j++){
+        
+        if (extreu_seguent_paquet(&pla, &paquet) == 0){
+            
+            printf("Extret: ");
+            mostra_paquet(paquet);
+        }
+    }
+}
+
+void test_planificador_wrr(){
+    
+    t_cua cues[3];
+    t_pla pla;
+    t_paquet paquet;
+    int i, j, resu;
+    
+    printf ("\n === TEST PLANIFICADOR WRR ===\n");
+    
+    cues[0] = nova_cua_paquets(0,3);
+    cues[1] = nova_cua_paquets(1,2);
+    cues[2] = nova_cua_paquets(2,1);
+    
+    pla = nou_planificador(WRR, cues, 3);
+    
+    for (i = 0; i < pla.ncues; i++){
+        
+        for(j = 0; j < 5; j++){
+            
+            paquet = nou_paquet(i,j,100,100);
+            resu = afegeix_paquet_cua(&pla.cues[i], paquet);
+        }
+    }
+    
+    for (j = 0; j < 7; j++){
+        
+        if (extreu_seguent_paquet(&pla, &paquet) == 0){
+            
+            printf("Extret: ");
+            mostra_paquet(paquet);
+        }
+    }
 }
