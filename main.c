@@ -10,30 +10,48 @@
 #include "tests.h"
 #include "simulador.h"
 
-/*
 void inicialitza_tipus_planificador(t_sim *sim)
 {
+    char tipus[4];
+    int i;
+    
     printf("Introdueix el tipus de planificador (SP, RR, WRR): ");
-    scanf("%s", sim->planificador);
-    while(strcmp(sim->planificador, "SP") != 0 && strcmp(sim->planificador, "RR") != 0 && strcmp(sim->planificador, "WFQ") != 0)
+    scanf("%s", tipus);
+    while(strcmp(tipus, "SP") != 0 && strcmp(tipus, "RR") != 0 && strcmp(tipus, "WRR") != 0)
     {
         printf("Tipus incorrecte. Torna-hi. \n");
         printf("Introdueix el tipus de planificador (SP, RR, WRR): ");
-        scanf("%s", sim->planificador);
+        scanf("%s", tipus);
     }
-    if(strcmp(sim->planificador, "WRR"))
+    
+     if(strcmp(tipus, "SP") == 0)
+        sim->planificador.tipus = SP;
+    else if(strcmp(tipus, "RR") == 0)
+        sim->planificador.tipus = RR;
+    else if(strcmp(tipus, "WRR") == 0)
+        sim->planificador.tipus = WRR;
+    
+    if(strcmp(tipus, "WRR")==0)
     {
-        printf("Pes de la cua ")
+        for(i = 0; i < NUM_C; i++)
+        {
+            printf("Pes de la cua %d (>=1): ", i+1);
+            scanf("%d", &sim->cues[i].pes_wrr);
+            while(sim->cues[i].pes_wrr < 1)
+            {
+                printf("El pes ha de ser >= 1. Torna-hi.\n");
+                printf("Pes de la cua %d (>=1): ", i+1);
+                scanf("%d", &sim->cues[i].pes_wrr);
+            }
+            sim->cues[i].prc_wrr = sim->cues[i].pes_wrr;
+        }
     }
 }
-*/
 
-/*
 void inicialitza_mida_paquets(int *nb_min, int *nb_max)
 {
     Completar codi de la funció...
 }
-*/
 
 int main(int argc, char** argv) {
 
@@ -59,8 +77,6 @@ int main(int argc, char** argv) {
     
     /* Cridar funció per a mostrar els resultats de la simulació */
     
-    test_paquet();
-    /*test_cua();*/
                
     return (EXIT_SUCCESS);
 }
