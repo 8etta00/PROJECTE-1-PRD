@@ -1,3 +1,9 @@
+#include <stdio.h>
+#include "simulador.h"
+#include "cua.h"
+#include "planificador.h"
+#include <stdlib.h>
+
 void test_paquet()
 {
     t_paquet nou_paquet1=nou_paquet(1, 1, 100, 100);
