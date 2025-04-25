@@ -6,7 +6,7 @@
 
 int valor_random(int nb_min, int nb_max){
     
-    return srand(time(NULL)) % (nb_max - nb_min + 1) + nb_min;
+    return rand() % (nb_max - nb_min + 1) + nb_min;
     
 }
 
@@ -33,13 +33,16 @@ void mostra_paquet(t_paquet p){
 t_cua nova_cua_paquets(int id, int pes_cua){
     
     t_cua nova_cua;
+    int i;
     
     nova_cua.id = id;
     nova_cua.pes_wrr = pes_cua;
     nova_cua.prc_wrr = pes_cua;
     nova_cua.npaquets = 0;
-    nova_cua.paquets = 0;
-    nova_cua.stats = 0;
+    for(i=0; i<NUM_S; i++)
+    {
+        nova_cua.stats[i] = 0;
+    }
     
     return nova_cua;
 }
@@ -106,4 +109,3 @@ void mostra_paquets_emmegatzemats(t_cua *cua){
         printf("\n[Flux: %d - Paquet: %d => %d]", cua->id, i, cua->paquets[i].nbytes);
     }
 }
-
