@@ -10,15 +10,30 @@
 #include "tests.h"
 #include "simulador.h"
 
+/*
 void inicialitza_tipus_planificador(t_sim *sim)
 {
-    /* Completar codi de la funció... */
+    printf("Introdueix el tipus de planificador (SP, RR, WRR): ");
+    scanf("%s", sim->planificador);
+    while(strcmp(sim->planificador, "SP") != 0 && strcmp(sim->planificador, "RR") != 0 && strcmp(sim->planificador, "WFQ") != 0)
+    {
+        printf("Tipus incorrecte. Torna-hi. \n");
+        printf("Introdueix el tipus de planificador (SP, RR, WRR): ");
+        scanf("%s", sim->planificador);
+    }
+    if(strcmp(sim->planificador, "WRR"))
+    {
+        printf("Pes de la cua ")
+    }
 }
+*/
 
+/*
 void inicialitza_mida_paquets(int *nb_min, int *nb_max)
 {
-    /* Completar codi de la funció... */
+    Completar codi de la funció...
 }
+*/
 
 int main(int argc, char** argv) {
 
@@ -31,8 +46,8 @@ int main(int argc, char** argv) {
     t_sim sim;
     int nb_min, nb_max;
     
-    inicialitza_tipus_planificador(&sim);
-    inicialitza_mida_paquets(&nb_min, &nb_max);
+    /*inicialitza_tipus_planificador(&sim);
+    inicialitza_mida_paquets(&nb_min, &nb_max);*/
     
     /* Cridar funció per a emplenar les cues de paquets del simulador */
     
@@ -43,6 +58,9 @@ int main(int argc, char** argv) {
     printf("**************************\n\n");
     
     /* Cridar funció per a mostrar els resultats de la simulació */
+    
+    test_paquet();
+    /*test_cua();*/
                
     return (EXIT_SUCCESS);
 }
