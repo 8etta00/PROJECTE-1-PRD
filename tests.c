@@ -12,15 +12,15 @@ void test_paquet()
 void test_cua()
 {
     t_paquet nou_paquet1=nou_paquet(1, 1, 100, 100);
-    t_paquet nou_paquet2=nou_paquet(2, 2, 200, 200);
-    t_paquet nou_paquet3=nou_paquet(3, 3, 300, 300);
+    t_paquet nou_paquet2=nou_paquet(1, 2, 200, 200);
+    t_paquet nou_paquet3=nou_paquet(1, 3, 300, 300);
     t_paquet paquet_extret;
     
     t_cua cua_0 = nova_cua_paquets(1, 1);
     
-    afegeix_paquet_cua(&cua_0, nou_paquet1);
-    afegeix_paquet_cua(&cua_0, nou_paquet2);
-    afegeix_paquet_cua(&cua_0, nou_paquet3);
+    printf("paquet 1: %d", afegeix_paquet_cua(&cua_0, nou_paquet1));
+    printf("paquet 2: %d", afegeix_paquet_cua(&cua_0, nou_paquet2));
+    printf("paquet 3: %d", afegeix_paquet_cua(&cua_0, nou_paquet3));
     
     mostra_estadistiques(&cua_0);
     mostra_paquets_emmegatzemats(&cua_0);
